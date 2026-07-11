@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembayaran | Ealine Smart Store</title>
+  <meta name="description" content="Selesaikan pesanan Anda di Lumina Store. Isi data pengiriman dan pilih metode pembayaran untuk checkout.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo" id="header-logo">
+        <span style="font-size: 1.8rem;">✦</span> Ealine Smart Store
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link" id="nav-home">Beranda</a>
+        <a href="shop.html" class="nav-link" id="nav-shop">Toko</a>
+        <a href="cart.html" class="nav-link" id="nav-cart">Keranjang</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-icon-btn" id="cart-btn" aria-label="Lihat Keranjang">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="nav-cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Title Section -->
+  <div style="max-width:1200px; margin: 3rem auto 0; padding: 0 2rem;">
+    <h1 style="font-size: 2.25rem;" id="checkout-page-title">Pembayaran</h1>
+  </div>
+
+  <!-- Checkout Page Layout -->
+  <main class="checkout-layout">
+    <!-- Left Column: Form -->
+    <form class="checkout-form-panel" id="checkout-form" onsubmit="event.preventDefault(); processCheckout();">
+      <!-- Section 1: Shipping Info -->
+      <section class="checkout-section-card">
+        <h2 class="checkout-section-title" id="shipping-sec-title">
+          <span>📍</span> Data Pengiriman
+        </h2>
+        
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label for="shipping-name">Nama Lengkap</label>
+            <input type="text" id="shipping-name" class="form-control" placeholder="Nama lengkap penerima" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="shipping-email">Alamat Email</label>
+            <input type="email" id="shipping-email" class="form-control" placeholder="nama@email.com" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="shipping-phone">Nomor Telepon</label>
+            <input type="tel" id="shipping-phone" class="form-control" placeholder="08xxxxxxxxxx" required>
+          </div>
+          
+          <div class="form-group full-width">
+            <label for="shipping-address">Alamat Lengkap</label>
+            <textarea id="shipping-address" class="form-control" rows="3" placeholder="Nama jalan, nomor rumah, RT/RW, Kecamatan" required style="resize:none; font-family:inherit;"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="shipping-city">Kota / Kabupaten</label>
+            <input type="text" id="shipping-city" class="form-control" placeholder="Jakarta Selatan" required>
+          </div>
+
+          <div class="form-group">
+            <label for="shipping-zip">Kode Pos</label>
+            <input type="text" id="shipping-zip" class="form-control" placeholder="12xxx" required>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="shipping-courier">Kurir Pengiriman</label>
+            <select id="shipping-courier" class="form-control" required>
+              <option value="" disabled selected>Pilih Layanan Kurir</option>
+              <option value="jne-reg">JNE Reguler (2-3 Hari) - Rp 15.000</option>
+              <option value="jnt-reg">J&T Express (2-3 Hari) - Rp 12.000</option>
+              <option value="sicepat-best">SiCepat BEST (1 Hari) - Rp 25.000</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Payment Method -->
+      <section class="checkout-section-card">
+        <h2 class="checkout-section-title" id="payment-sec-title">
+          <span>💳</span> Metode Pembayaran
+        </h2>
+        
+        <div class="payment-options">
+          <label class="payment-card-option active" id="pay-opt-va">
+            <input type="radio" name="payment-method-group" value="virtual-account" checked style="accent-color:var(--primary-color);">
+            <div class="payment-icon-wrapper">🏦</div>
+            <div class="payment-label-details">
+              <span class="payment-title">Virtual Account (Otomatis)</span>
+              <span class="payment-desc">BCA, Mandiri, BNI, BRI</span>
+            </div>
+          </label>
+          
+          <label class="payment-card-option" id="pay-opt-ewallet">
+            <input type="radio" name="payment-method-group" value="ewallet" style="accent-color:var(--primary-color);">
+            <div class="payment-icon-wrapper">📱</div>
+            <div class="payment-label-details">
+              <span class="payment-title">E-Wallet / QRIS</span>
+              <span class="payment-desc">GoPay, OVO, Dana, LinkAja</span>
+            </div>
+          </label>
+
+          <label class="payment-card-option" id="pay-opt-cod">
+            <input type="radio" name="payment-method-group" value="cod" style="accent-color:var(--primary-color);">
+            <div class="payment-icon-wrapper">🚚</div>
+            <div class="payment-label-details">
+              <span class="payment-title">Bayar di Tempat (COD)</span>
+              <span class="payment-desc">Bayar tunai saat barang sampai</span>
+            </div>
+          </label>
+        </div>
+      </section>
+    </form>
+
+    <!-- Right Column: Summary & Place Order -->
+    <section class="checkout-summary-panel">
+      <div class="summary-panel" style="width:100%;">
+        <h3 style="font-size: 1.2rem; font-weight: 700; border-bottom:1px solid var(--border-light); padding-bottom:0.75rem;" id="summary-items-title">Ringkasan Pesanan</h3>
+        
+        <!-- Cart Items List (mini variant) -->
+        <div class="checkout-items-list" id="checkout-items-container">
+          <!-- Diisi dinamis -->
+        </div>
+
+        <div class="summary-row" style="margin-top:1rem;">
+          <span>Subtotal Produk</span>
+          <span id="checkout-subtotal">Rp 0</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Biaya Pengiriman</span>
+          <span id="checkout-shipping">Rp 0</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Pajak (PPN 11%)</span>
+          <span id="checkout-tax">Rp 0</span>
+        </div>
+
+        <div class="summary-row total">
+          <span>Total Bayar</span>
+          <span id="checkout-total">Rp 0</span>
+        </div>
+
+        <button type="submit" form="checkout-form" class="btn btn-primary" style="margin-top: 1rem; width:100%; text-align: center;" id="place-order-btn">
+          Konfirmasi & Bayar
+        </button>
+
+        <a href="cart.html" class="btn btn-secondary" style="width:100%; text-align: center;" id="back-to-cart-button">
+          Kembali ke Keranjang
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" style="font-size: 1.8rem;" id="footer-logo">✦ Ealine Smart Store</a>
+        <p class="footer-desc">
+          Lumina Store menyediakan aksesoris teknologi berkualitas tinggi dengan desain modern dan performa premium untuk mendukung produktivitas harian Anda.
+        </p>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-links-title">Navigasi</h4>
+        <ul class="footer-links">
+          <li><a href="index.html" id="footer-link-home">Beranda</a></li>
+          <li><a href="shop.html" id="footer-link-shop">Toko</a></li>
+          <li><a href="cart.html" id="footer-link-cart">Keranjang Belanja</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-links-title">Kategori</h4>
+        <ul class="footer-links">
+          <li><a href="shop.html?category=audio" id="footer-link-audio">Audio</a></li>
+          <li><a href="shop.html?category=wearables" id="footer-link-wearables">Wearables</a></li>
+          <li><a href="shop.html?category=input" id="footer-link-input">Perangkat Input</a></li>
+          <li><a href="shop.html?category=lighting" id="footer-link-lighting">Pencahayaan</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-links-title">Hubungi Kami</h4>
+        <ul class="footer-links" style="color: var(--text-secondary); font-size: 0.9rem; gap: 0.5rem;">
+          <li>📍 Tasikmalaya, Indonesia</li>
+          <li>📧 bilqisazkia34@gmail.com</li>
+          <li>📞 (+62) 877-7552-4383</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Bilqis Azkia Nur Azizah. Hak Cipta Dilindungi.</p>
+      <p>Dibuat dengan HTML, CSS & Vanilla JS</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

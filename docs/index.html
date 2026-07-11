@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ealine Smart Store | Aksesoris & Gadget Premium</title>
+  <meta name="description" content="Temukan aksesoris teknologi premium terbaik di Lumina Store. Headphone ANC, Smartwatch Titanium, Keyboard Mekanis, dan lainnya dengan kualitas tiada tanding.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo" id="header-logo">
+        <span style="font-size: 1.8rem;">✦</span> Ealine Smart Store
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link" id="nav-home">Beranda</a>
+        <a href="shop.html" class="nav-link" id="nav-shop">Toko</a>
+        <a href="cart.html" class="nav-link" id="nav-cart">Keranjang</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-icon-btn" id="cart-btn" aria-label="Lihat Keranjang">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="nav-cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">KOLEKSI BARU 2026</div>
+      <h1 class="hero-title">
+        Masa Depan Audio Premium <span>Lumina Aura Pro</span>
+      </h1>
+      <p class="hero-desc">
+        Tingkatkan pengalaman mendengarkan Anda dengan teknologi Active Noise Cancelling cerdas, driver audio resolusi tinggi, dan kenyamanan premium terbaik.
+      </p>
+      <div class="hero-cta">
+        <a href="product.html?id=lumina-headphones" class="btn btn-primary" id="hero-primary-cta">Beli Sekarang</a>
+        <a href="shop.html" class="btn btn-secondary" id="hero-secondary-cta">Jelajahi Produk</a>
+      </div>
+    </div>
+    <div class="hero-image-container">
+      <div class="hero-image-bg"></div>
+      <img src="assets/lumina-headphones.jpg" alt="Lumina Aura Pro ANC" class="hero-image" id="hero-img-display">
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="categories-section">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title" id="categories-title">Kategori Unggulan</h2>
+        <p class="section-subtitle">Pilih produk terbaik berdasarkan kategori pilihan Anda</p>
+      </div>
+    </div>
+    <div class="categories-grid" id="categories-grid-container">
+      <div class="category-card" onclick="window.location.href='shop.html?category=audio'" id="cat-audio">
+        <div class="category-icon">🎧</div>
+        <h3>Audio</h3>
+        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.5rem;">Headphone & TWS</p>
+      </div>
+      <div class="category-card" onclick="window.location.href='shop.html?category=wearables'" id="cat-wearables">
+        <div class="category-icon">⌚</div>
+        <h3>Wearables</h3>
+        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.5rem;">Smartwatch & Pelacak</p>
+      </div>
+      <div class="category-card" onclick="window.location.href='shop.html?category=input'" id="cat-input">
+        <div class="category-icon">⌨️</div>
+        <h3>Perangkat Input</h3>
+        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.5rem;">Keyboard & Mouse</p>
+      </div>
+      <div class="category-card" onclick="window.location.href='shop.html?category=lighting'" id="cat-lighting">
+        <div class="category-icon">💡</div>
+        <h3>Pencahayaan</h3>
+        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.5rem;">Lampu Pintar RGB</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products Section -->
+  <section class="products-section">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title" id="featured-title">Produk Terlaris</h2>
+        <p class="section-subtitle">Koleksi terpopuler yang paling banyak dicari minggu ini</p>
+      </div>
+      <a href="shop.html" class="btn btn-secondary" style="padding: 0.6rem 1.2rem; font-size: 0.85rem;" id="view-all-featured">Lihat Semua</a>
+    </div>
+    <div class="products-grid" id="featured-products-grid">
+      <!-- Diisi secara dinamis dengan JS -->
+    </div>
+  </section>
+
+  <!-- Promo/Newsletter Banner -->
+  <section style="max-width:1200px; margin: 0 auto 6rem; padding: 0 2rem;">
+    <div style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%), var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 4rem 3rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; backdrop-filter: var(--glass-blur);">
+      <span style="font-size: 2rem;">✉️</span>
+      <h2 style="font-size: 2rem;" id="newsletter-title">Dapatkan Penawaran Eksklusif</h2>
+      <p style="color: var(--text-secondary); max-width: 500px; line-height: 1.6;" id="newsletter-desc">
+        Berlangganan newsletter kami untuk mendapatkan diskon 10% pada pembelian pertama Anda dan informasi produk terbaru.
+      </p>
+      <form onsubmit="event.preventDefault(); showToast('Terima kasih! Anda telah berlangganan newsletter kami.'); this.reset();" style="display:flex; width:100%; max-width: 480px; gap:0.5rem; margin-top: 1rem;">
+        <input type="email" placeholder="Masukkan email Anda" required style="flex-grow:1; background: rgba(255,255,255,0.03); border:1px solid var(--border-light); color:var(--text-primary); padding: 0.85rem 1.2rem; border-radius: var(--radius-md); font-family: inherit; font-size: 0.9rem;" id="newsletter-email">
+        <button type="submit" class="btn btn-primary" style="padding: 0 1.5rem;" id="newsletter-submit">Langganan</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" style="font-size: 1.8rem;" id="footer-logo">Ealine Smart Store</a>
+        <p class="footer-desc">
+          Lumina Store menyediakan aksesoris teknologi berkualitas tinggi dengan desain modern dan performa premium untuk mendukung produktivitas harian Anda.
+        </p>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-links-title">Navigasi</h4>
+        <ul class="footer-links">
+          <li><a href="index.html" id="footer-link-home">Beranda</a></li>
+          <li><a href="shop.html" id="footer-link-shop">Toko</a></li>
+          <li><a href="cart.html" id="footer-link-cart">Keranjang Belanja</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-links-title">Kategori</h4>
+        <ul class="footer-links">
+          <li><a href="shop.html?category=audio" id="footer-link-audio">Audio</a></li>
+          <li><a href="shop.html?category=wearables" id="footer-link-wearables">Wearables</a></li>
+          <li><a href="shop.html?category=input" id="footer-link-input">Perangkat Input</a></li>
+          <li><a href="shop.html?category=lighting" id="footer-link-lighting">Pencahayaan</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-links-title">Hubungi Kami</h4>
+        <ul class="footer-links" style="color: var(--text-secondary); font-size: 0.9rem; gap: 0.5rem;">
+          <li>📍 Tasikmalaya, Indonesia</li>
+          <li>📧 bilqisazkia34@gmail.com</li>
+          <li>📞 (+62) 877-7552-4383</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Bilqis Azkia Nur Azizah. Hak Cipta Dilindungi.</p>
+      <p>Dibuat dengan HTML, CSS & Vanilla JS</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Memuat produk unggulan (3 produk teratas) secara dinamis
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('featured-products-grid');
+      if (!grid) return;
+
+      // Ambil 3 produk pertama sebagai produk unggulan
+      const featured = products.slice(0, 3);
+      
+      featured.forEach(product => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.id = `product-card-${product.id}`;
+        
+        card.innerHTML = `
+          <div class="product-img-wrapper" onclick="window.location.href='product.html?id=${product.id}'" style="cursor: pointer;">
+            <span class="product-tag">${product.category.toUpperCase()}</span>
+            <img src="${product.image}" alt="${product.name}" class="product-img">
+          </div>
+          <div class="product-info">
+            <div class="product-meta">
+              <span class="product-rating">★ ${product.rating.toFixed(1)}</span>
+              <span>(${product.reviews} ulasan)</span>
+            </div>
+            <a href="product.html?id=${product.id}" class="product-title-link">${product.name}</a>
+            <div class="product-price-action">
+              <span class="product-price">${formatRupiah(product.price)}</span>
+              <button class="add-to-cart-btn" onclick="addToCart('${product.id}', '${product.variants.colors[0]}', 1)" aria-label="Tambah ke keranjang">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>

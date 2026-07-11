@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesanan Berhasil | Ealine Smart Store</title>
+  <meta name="description" content="Terima kasih atas pesanan Anda. Transaksi Anda telah berhasil diproses di Lumina Store.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo" id="header-logo">
+        <span style="font-size: 1.8rem;">✦</span> Ealine Smart Store
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link" id="nav-home">Beranda</a>
+        <a href="shop.html" class="nav-link" id="nav-shop">Toko</a>
+        <a href="cart.html" class="nav-link" id="nav-cart">Keranjang</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-icon-btn" id="cart-btn" aria-label="Lihat Keranjang">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-badge" id="nav-cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Success layout Container -->
+  <main class="success-layout">
+    <div class="success-card">
+      <div class="success-icon-wrapper">✓</div>
+      
+      <h1 class="success-title" id="success-header">Terima Kasih!</h1>
+      <p class="success-desc" id="success-body-desc">
+        Pesanan Anda telah berhasil dibuat dan sedang kami siapkan. Rincian pesanan Anda dapat dilihat di bawah ini.
+      </p>
+
+      <!-- Invoice Details Card -->
+      <section class="invoice-card" id="invoice-details-card">
+        <div class="invoice-header">
+          <span class="invoice-id" id="invoice-number">LUM-XXXX-XXXXX</span>
+          <span class="invoice-date" id="invoice-date">Tanggal</span>
+        </div>
+        
+        <div class="invoice-details">
+          <div class="invoice-row">
+            <span>Penerima</span>
+            <span id="invoice-recipient-name" style="font-weight: 500;">Nama Penerima</span>
+          </div>
+          
+          <div class="invoice-row">
+            <span>Alamat Pengiriman</span>
+            <span id="invoice-shipping-address" style="text-align: right; max-width: 250px; line-height: 1.4;">Alamat Lengkap</span>
+          </div>
+          
+          <div class="invoice-row">
+            <span>Metode Pengiriman</span>
+            <span id="invoice-courier">JNE Reguler</span>
+          </div>
+
+          <div class="invoice-row">
+            <span>Metode Pembayaran</span>
+            <span id="invoice-payment-method">Virtual Account</span>
+          </div>
+        </div>
+
+        <!-- Ordered Items summary lists -->
+        <div style="border-top:1px dashed var(--border-light); margin-top:0.5rem; padding-top:0.75rem; display:flex; flex-direction:column; gap:0.5rem;" id="invoice-items-list">
+          <!-- Diisi dinamis -->
+        </div>
+
+        <div class="invoice-row total" style="margin-top:0.5rem;">
+          <span>Total Pembayaran</span>
+          <span id="invoice-grand-total">Rp 0</span>
+        </div>
+      </section>
+
+      <a href="shop.html" class="btn btn-primary" style="width: 100%; text-align: center; margin-top: 1rem;" id="continue-shop-success">
+        Lanjutkan Berbelanja
+      </a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" style="font-size: 1.8rem;" id="footer-logo">✦ Ealine Smart Store</a>
+        <p class="footer-desc">
+          Lumina Store menyediakan aksesoris teknologi berkualitas tinggi dengan desain modern dan performa premium untuk mendukung produktivitas harian Anda.
+        </p>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-links-title">Navigasi</h4>
+        <ul class="footer-links">
+          <li><a href="index.html" id="footer-link-home">Beranda</a></li>
+          <li><a href="shop.html" id="footer-link-shop">Toko</a></li>
+          <li><a href="cart.html" id="footer-link-cart">Keranjang Belanja</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-links-title">Kategori</h4>
+        <ul class="footer-links">
+          <li><a href="shop.html?category=audio" id="footer-link-audio">Audio</a></li>
+          <li><a href="shop.html?category=wearables" id="footer-link-wearables">Wearables</a></li>
+          <li><a href="shop.html?category=input" id="footer-link-input">Perangkat Input</a></li>
+          <li><a href="shop.html?category=lighting" id="footer-link-lighting">Pencahayaan</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-links-title">Hubungi Kami</h4>
+        <ul class="footer-links" style="color: var(--text-secondary); font-size: 0.9rem; gap: 0.5rem;">
+          <li>📍 Tasikmalaya, Indonesia</li>
+          <li>📧 bilqisazkia34@gmail.com</li>
+          <li>📞 (+62) 877-7552-4383</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Bilqis Azkia Nur Azizah. Hak Cipta Dilindungi.</p>
+      <p>Dibuat dengan HTML, CSS & Vanilla JS</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Fetch last order from localStorage
+      const order = localStorage.getItem('lumina_last_order');
+      if (!order) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      const orderData = JSON.parse(order);
+
+      // 2. Populate invoice details
+      document.getElementById('invoice-number').textContent = orderData.invoiceId;
+      document.getElementById('invoice-date').textContent = orderData.date;
+      document.getElementById('invoice-recipient-name').textContent = orderData.customerName;
+      document.getElementById('invoice-shipping-address').textContent = orderData.shippingAddress;
+      document.getElementById('invoice-courier').textContent = orderData.courierName;
+      document.getElementById('invoice-payment-method').textContent = orderData.paymentMethod;
+      document.getElementById('invoice-grand-total').textContent = formatRupiah(orderData.total);
+
+      // 3. Render items
+      const itemsList = document.getElementById('invoice-items-list');
+      itemsList.innerHTML = '';
+      
+      orderData.items.forEach(item => {
+        const itemRow = document.createElement('div');
+        itemRow.className = 'invoice-row';
+        itemRow.style.fontSize = '0.85rem';
+        itemRow.style.color = 'var(--text-secondary)';
+        
+        itemRow.innerHTML = `
+          <span>${item.name} (${item.variant}) x${item.quantity}</span>
+          <span>${formatRupiah(item.price * item.quantity)}</span>
+        `;
+        itemsList.appendChild(itemRow);
+      });
+
+      // (Optional) Clean up order details from localStorage when leaving
+      // We can let it persist for user display, no strict need to clear immediately.
+    });
+  </script>
+</body>
+</html>
